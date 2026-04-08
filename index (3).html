@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise 🎉</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .gradient-gold {
+            background: linear-gradient(135deg, pink 0%, hotpink 50%, pink 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 20px hotpink; }
+            100% { box-shadow: 0 0 40px palevioletred, 0 0 60px pink; }
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-out;
+        }
+
+        .fade-in-up.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: palevioletred;
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black text-white relative overflow-hidden">
+
+    <!-- Floating Decorations -->
+    <div class="absolute inset-0 pointer-events-none">
+        <div class="floating absolute top-20 left-10 w-12 h-20 bg-gradient-to-b from-yellow-400 to-orange-500 rounded-b-full opacity-60"></div>
+        <div class="floating absolute top-40 right-20 w-16 h-24 bg-gradient-to-b from-yellow-300 to-orange-400 rounded-b-full opacity-50 animation-delay-1000"></div>
+        <div class="floating absolute bottom-40 left-1/4 w-14 h-22 bg-gradient-to-b from-amber-400 to-yellow-500 rounded-b-full opacity-70"></div>
+        <div class="floating absolute bottom-20 right-1/4 w-18 h-28 bg-gradient-to-b from-gold-400 to-amber-500 rounded-b-full opacity-60"></div>
+    </div>
+
+    <!-- Login Gate -->
+    <div id="loginGate" class="min-h-screen flex items-center justify-center p-6">
+        <div class="glass rounded-3xl p-12 max-w-md w-full mx-4 shadow-2xl border-gold relative overflow-hidden">
+            <!-- Decorative elements -->
+            <div class="absolute top-6 right-6 w-20 h-20 bg-gradient-to-r from-yellow-400/20 to-orange-500/20 rounded-full blur-xl"></div>
+            <div class="absolute bottom-6 left-6 w-16 h-16 bg-gradient-to-r from-orange-400/20 to-yellow-500/20 rounded-full blur-xl"></div>
+            
+            <div class="text-center mb-12">
+                <div class="w-24 h-24 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full mx-auto mb-6 shadow-2xl pulse-glow flex items-center justify-center">
+                    <span class="text-3xl">🎉</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold font-playfair mb-4 gradient-gold leading-tight">
+                    Birthday<br>Surprise
+                </h1>
+                <p class="text-gray-300 text-lg">Enter the secret code to reveal the celebration!</p>
+            </div>
+
+            <form id="loginForm" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-200 mb-3">Your Name</label>
+                    <input type="text" id="userName" required
+                           class="w-full px-5 py-4 bg-white/5 border border-white/20 rounded-2xl text-white placeholder-gray-400 focus:outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/50 transition-all duration-300 text-lg"
+                           placeholder="Enter your name">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-200 mb-3">Secret Password</label>
+                    <input type="password" id="password" required
+                           class="w-full px-5 py-4 bg-white/5 border border-white/20 rounded-2xl text-white placeholder-gray-400 focus:outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/50 transition-all duration-300 text-lg"
+                           placeholder=".........">
+                </div>
+
+                <button type="submit"
+                        class="w-full py-5 px-8 bg-gradient-to-r from-pink-400 via-pink-500 to-pink-500 text-black font-bold text-xl rounded-2xl shadow-2xl hover:shadow-pink hover:scale-105 transform transition-all duration-300 uppercase tracking-wide">
+                    Enter Celebration 🎊
+                </button>
+            </form>
+
+            <p class="text-center mt-8 text-xs text-gray-400">
+                Only special guests can enter ✨
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Celebration Content -->
+    <div id="celebrationContent" class="min-h-screen hidden flex flex-col items-center justify-center p-8 relative">
+        <!-- Background Sparkles -->
+        <div id="sparkles" class="absolute inset-0 pointer-events-none"></div>
+
+        <div class="text-center max-w-4xl mx-auto space-y-12 fade-in-up">
+            <!-- Main Title -->
+            <div class="fade-in-up" style="transition-delay: 200ms">
+                <div class="inline-block">
+                    <h1 class="text-7xl md:text-9xl font-black font-playfair mb-8 gradient-pink leading-none drop-shadow-2xl">
+                        Happy Birthday!
+                    </h1>
+                    <div class="w-48 h-1 bg-gradient-to-r from-pink-400 to-pink-500 mx-auto rounded-full pulse-glow"></div>
+                </div>
+            </div>
+                        <div class="fade-in-up" style="transition-delay: 400ms">
+                <div class="glass rounded-3xl p-12 max-w-2xl mx-auto shadow-2xl border-pink">
+                    <h2 id="guestName" class="text-4xl md:text-5xl font-bold font-playfair mb-6 text-white drop-shadow-xl">
+            ENG:MIRNA</h2>
+                    <p class="text-xl md:text-2xl text-gray-200 leading-relaxed">
+                        كل سنة وانت طيبة ي ENG:MIRNA وانت بخير دايما وتكوني معانا دايما وتحققي كل اللي نفسك فيه بس لما تبقي بشمهندسة ان شاء الله اوعي تنسينا 😂وكل سنة وانت طيبة وبخير ي ENG:MIRNA وعقبال 10000000 سنة❤️🎉🎂
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- Personal Message -->
+            <div class="fade-in-up" style="transition-delay: 400ms">
+                <div class="glass rounded-3xl p-12 max-w-2xl mx-auto shadow-2xl border-pink">
+                    <h2 id="guestName" class="text-4xl md:text-5xl font-bold font-playfair mb-6 text-black drop-shadow-xl">
+            MIRNA MOHAMED</h2>
+                    <p class="text-xl md:text-2xl text-gray-200 leading-relaxed">
+                        You are absolutely amazing and we are so grateful to have you in our lives! 
+                        May this year bring you endless joy, success, and beautiful moments. 
+                        Here's to celebrating YOU! 🎉✨🎂
+                    </p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center fade-in-up" style="transition-delay: 600ms">
+                <button id="confettiBtn" class="px-12 py-6 bg-gradient-to-r from-pink-400 to-pink-500 text-black font-bold text-xl rounded-3xl shadow-2xl hover:shadow-pink hover:scale-105 transform transition-all duration-300 pulse-glow">
+                    🎊 Confetti Explosion
+                </button>
+                <button id="musicBtn" class="px-12 py-6 glass border-2 border-pink-400 text-black-400 font-bold text-xl rounded-3xl shadow-2xl hover:bg-pink-400/20 hover:scale-105 transform transition-all duration-300">
+                    🎵 Play Celebration Music
+                </button>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto fade-in-up" style="transition-delay: 800ms">
+                <div class="glass rounded-2xl p-8 text-center">
+                    <div class="text-4xl font-bold gradient-pink mb-2">365</div>
+                    <p class="text-gray-300 uppercase tracking-wide text-sm">Days of Awesomeness</p>
+                </div>
+                <div class="glass rounded-2xl p-8 text-center">
+                    <div class="text-4xl font-bold gradient-pink mb-2">∞</div>
+                    <p class="text-gray-300 uppercase tracking-wide text-sm">More Years to Come</p>
+                </div>
+                <div class="glass rounded-2xl p-8 text-center">
+                    <div class="text-4xl font-bold gradient-pink mb-2">100%</div>
+                    <p class="text-gray-300 uppercase tracking-wide text-sm">Pure Awesomeness</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="celebrationMusic" loop preload="auto">
+        <source src="https://youtu.be/eZNqpkXYC3Y?si=jsxQe7QtrTvekfnE" type="audio/wav">
+    </audio>
+
+    <script>
+        // Configuration - CHANGE THESE VALUES
+        const CORRECT_NAME = "Eng:MIRNA";  // Replace with actual name
+        const CORRECT_PASSWORD="MIRNA";  // Replace with actual password
+
+        // DOM Elements
+        const loginGate = document.getElementById('loginGate');
+        const celebrationContent = document.getElementById('celebrationContent');
+        const loginForm = document.getElementById('loginForm');
+        const userNameInput = document.getElementById('userName');
+        const passwordInput = document.getElementById('password');
+        const guestName = document.getElementById('guestName');
+        const confettiBtn = document.getElementById('confettiBtn');
+        const musicBtn = document.getElementById('musicBtn');
+        const music = document.getElementById('celebrationMusic');
+
+        let isMusicPlaying = false;
+
+        // Login Form Handler
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const enteredName = userNameInput.value.trim();
+            const enteredPassword = passwordInput.value.trim();
+
+            if (enteredName === CORRECT_NAME && enteredPassword === CORRECT_PASSWORD) {
+                // Success - Show celebration
+                guestName.textContent = enteredName;
+                loginGate.style.display = 'none';
+                celebrationContent.classList.remove('hidden');
+                
+                // Trigger entrance animation
+                setTimeout(() => {
+                    document.querySelectorAll('.fade-in-up').forEach((el, index) => {
+                        setTimeout(() => el.classList.add('show'), index * 150);
+                    });
+                }, 500);
+                
+                // Auto confetti on entrance
+                setTimeout(() => triggerConfetti(), 1500);
+                
+                // Create sparkles
+                createSparkles();
+                
+            } else {
+                // Shake animation for wrong credentials
+                loginForm.style.animation = 'shake 0.5s ease-in-out';
+                setTimeout(() => {
+                    loginForm.style.animation = '';
+                }, 500);
+                
+                // Clear password field
+                passwordInput.value = '';
+            }
+        });
+
+        // Confetti Function
+        function triggerConfetti() {
+            // Multi-layered confetti explosion
+            const bursts = [
+                { particleCount: 150, angle: 60, spread: 55, origin: { x: 0, y: 0.5 } },
+                { particleCount: 150, angle: 120, spread: 55, origin: { x: 1, y: 0.5 } },
+                { particleCount: 200, angle: 90, spread: 60, origin: { x: 0.5, y: 0.5 } },
+                { particleCount: 100, angle: 45, spread: 45, origin: { x: 0.2, y: 0.3 } },
+                { particleCount: 100, angle: 135, spread: 45, origin: { x: 0.8, y: 0.3 } }
+            ];
+
+            bursts.forEach((burst, index) => {
+                setTimeout(() => {
+                    confetti(burst);
+                }, index * 200);
+            });
+        }
+
+        // Confetti Button
+        confettiBtn.addEventListener('click', triggerConfetti);
+
+        // Music Toggle
+        musicBtn.addEventListener('click', () => {
+            if (isMusicPlaying) {
+                music.pause();
+                musicBtn.innerHTML = '🎵 Play Celebration Music';
+                musicBtn.className = 'px-12 py-6 glass border-2 border-pink-400 text-black-400 font-bold text-xl rounded-3xl shadow-2xl hover:bg-pink-400/20 hover:scale-105 transform transition-all duration-300';
+                isMusicPlaying = false;
+            } else {
+                music.play().catch(e => {
+                    console.log('Audio autoplay prevented by browser');
+                    alert('Click the button again to play music (browser autoplay protection)');
+                });
+                musicBtn.innerHTML = '⏸️ Pause Music';
+                musicBtn.className = 'px-12 py-6 bg-gradient-to-r from-pink-400 to-pink-500 text-black font-bold text-xl rounded-3xl shadow-2xl hover:shadow-pink hover:scale-105 transform transition-all duration-300 pulse-glow';
+                isMusicPlaying = true;
+            }
+        });
+
+        // Create Sparkles
+        function createSparkles() {
+            const sparklesContainer = document.getElementById('sparkles');
+            for (let i = 0; i < 50; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 2 + 's';
+                sparkle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                sparklesContainer.appendChild(sparkle);
+
+                // Remove sparkle after animation
+                setTimeout(() => {
+                    if (sparkle.parentNode) {
+                        sparkle.parentNode.removeChild(sparkle);
+                    }
+                }, 5000);
+            }
+        }
+
+        // Shake Animation
+        const shakeKeyframes = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+        `;
+        const style = document.createElement('style');
+        style.textContent = shakeKeyframes;
+        document.head.appendChild(style);
+
+        // Preload music
+        music.load();
+
+        // Focus first input on load
+        window.addEventListener('load', () => {
+            userNameInput.focus();
+        });
+
+        // Keyboard shortcut for demo (Ctrl+Enter)
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'Enter') {
+                userNameInput.value = CORRECT_NAME;
+                passwordInput.value = CORRECT_PASSWORD;
+                loginForm.dispatchEvent(new Event('submit'));
+            }
+        });
+    </script>
+</body>
+</html>
